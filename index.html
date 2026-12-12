@@ -1730,11 +1730,12 @@
             <p>¡Gracias por visitarnos!</p>
             <p>Encuentra los mejores productos de belleza y cuidado personal al mejor precio</p>
             <p>📞 Contacto: +54 9 3834 98-8696</p>
-            <p>📧 Email: <a id="btn-correo" 
+           <p>📧 Email: <a class="btn-correo" 
    href="mailto:Diazzrosa517@gmail.com?subject=Consulta%20desde%20la%20web&body=Hola%2C%20quisiera%20consultar%20por..." 
    target="_blank" 
    rel="noopener noreferrer">
   Diazzrosa517@gmail.com
+</a></p>
 </a></p>
             <a href="https://www.facebook.com/109943277381545/" target="_blank">Visitanos en facebook</a>
         </div>
@@ -1783,8 +1784,8 @@
             <div class="info-card">
                 <div class="info-icono">📧</div>
                 <div class="info-titulo">Email</div>
-                <div class="info-texto"><a id="btn-correo" 
-   href="mailto:tucorreo@gmail.com?subject=Consulta%20desde%20la%20web&body=Hola%2C%20quisiera%20consultar%20por..." 
+               <div class="info-texto"><a class="btn-correo" 
+   href="mailto:Diazzrosa517@gmail.com?subject=Consulta%20desde%20la%20web&body=Hola%2C%20quisiera%20consultar%20por..." 
    target="_blank" 
    rel="noopener noreferrer">
   Diazzrosa517@gmail.com
@@ -3554,20 +3555,22 @@ function actualizarPreciosEnPantalla() {
 // Se ejecuta solo al cargar la página
 window.onload = actualizarPreciosEnPantalla;
         
-        const correo = "tucorreo@gmail.com";
-  const asunto = encodeURIComponent("Consulta desde la web");
-  const cuerpo = encodeURIComponent("Hola, quisiera consultar por...");
-  
-  const btn = document.getElementById("btn-correo");
-  const esCelular = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  {
+    const correoTienda = "Diazzrosa517@gmail.com";
+    const asuntoTienda = encodeURIComponent("Consulta desde la web");
+    const cuerpoTienda = encodeURIComponent("Hola, quisiera consultar por...");
+    
+    const enlacesCorreo = document.querySelectorAll(".btn-correo");
+    const esCelular = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
-  if (esCelular) {
-    // En celular abre la app de correo instalada (Gmail, Apple Mail, etc.)
-    btn.href = `mailto:${correo}?subject=${asunto}&body=${cuerpo}`;
-    btn.removeAttribute("target");
-  } else {
-    // En PC abre directamente Gmail en el navegador
-    btn.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${correo}&su=${asunto}&body=${cuerpo}`;
+    enlacesCorreo.forEach((enlace) => {
+      if (esCelular) {
+        enlace.href = `mailto:${correoTienda}?subject=${asuntoTienda}&body=${cuerpoTienda}`;
+        enlace.removeAttribute("target");
+      } else {
+        enlace.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${correoTienda}&su=${asuntoTienda}&body=${cuerpoTienda}`;
+      }
+    });
   }
     </script>
 
