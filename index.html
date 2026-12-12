@@ -2852,7 +2852,7 @@ setTimeout(() => {
 
         actualizarCarrito();
 
-        // ===== CONFIGURACIÓN DE HORARIOS =====
+// ===== CONFIGURACIÓN DE HORARIOS =====
 const horariosTienda = [
     { dia: 'Lunes', apertura: '09:30', cierre: '22:00', estado: 'abierto' },
     { dia: 'Martes', apertura: '09:30', cierre: '22:00', estado: 'abierto' },
@@ -2872,8 +2872,11 @@ function mostrarUbicacion() {
     });
     
     // Mostrar ubicación
-    document.getElementById('ubicacion').classList.add('activa');
-    document.getElementById('ubicacion').style.display = 'block';
+    const seccionUbicacion = document.getElementById('ubicacion');
+    if (seccionUbicacion) {
+        seccionUbicacion.classList.add('activa');
+        seccionUbicacion.style.display = 'block';
+    }
     
     // Generar horarios
     generarHorarios();
@@ -2884,6 +2887,7 @@ function mostrarUbicacion() {
 // ===== GENERAR HORARIOS =====
 function generarHorarios() {
     const grid = document.getElementById('horarios-grid');
+    if (!grid) return;
     grid.innerHTML = '';
     
     const hoy = new Date().getDay(); // 0 = Domingo, 1 = Lunes...
