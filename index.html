@@ -2798,15 +2798,24 @@ Victa: [
         }
 
         // ===== INICIALIZAR =====
-        Object.keys(productosPorCategoria).forEach(categoria => {
+const todosLosProductos = window.todosLosProductos || [];
+window.todosLosProductos = todosLosProductos;
+
+if (typeof productosPorCategoria === 'object' && productosPorCategoria !== null) {
+    Object.keys(productosPorCategoria).forEach(categoria => {
+        if (Array.isArray(productosPorCategoria[categoria])) {
             productosPorCategoria[categoria].forEach(producto => {
                 todosLosProductos.push({ ...producto, categoria });
             });
-        });
+        }
+    });
+}
 
-        coloresTintes.forEach(color => {
-            todosLosProductos.push({ ...color, categoria: 'colores', esColor: true });
-        });
+if (typeof coloresTintes !== 'undefined' && Array.isArray(coloresTintes)) {
+    coloresTintes.forEach(color => {
+        todosLosProductos.push({ ...color, categoria: 'colores', esColor: true });
+    });
+}
 
         // ===== SISTEMA DE DESCUENTO POR CANTIDAD =====
 function aplicarDescuento(cantidadTotal) {
@@ -2852,8 +2861,7 @@ setTimeout(() => {
 
         actualizarCarrito();
 
-// ===== CONFIGURACIÓN DE HORARIOS =====
-const horariosTienda = [
+var horariosTienda = [
     { dia: 'Lunes', apertura: '09:30', cierre: '22:00', estado: 'abierto' },
     { dia: 'Martes', apertura: '09:30', cierre: '22:00', estado: 'abierto' },
     { dia: 'Miércoles', apertura: '09:30', cierre: '22:00', estado: 'abierto' },
