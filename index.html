@@ -1730,13 +1730,7 @@
             <p>¡Gracias por visitarnos!</p>
             <p>Encuentra los mejores productos de belleza y cuidado personal al mejor precio</p>
             <p>📞 Contacto: +54 9 3834 98-8696</p>
-           <p>📧 Email: <a class="btn-correo" 
-   href="mailto:Diazzrosa517@gmail.com?subject=Consulta%20desde%20la%20web&body=Hola%2C%20quisiera%20consultar%20por..." 
-   target="_blank" 
-   rel="noopener noreferrer">
-  Diazzrosa517@gmail.com
-</a></p>
-</a></p>
+            <p>📧 Email: Diazzrosa517@gmail.com</p>
             <a href="https://www.facebook.com/109943277381545/" target="_blank">Visitanos en facebook</a>
         </div>
     </div>
@@ -1784,12 +1778,7 @@
             <div class="info-card">
                 <div class="info-icono">📧</div>
                 <div class="info-titulo">Email</div>
-               <div class="info-texto"><a class="btn-correo" 
-   href="mailto:Diazzrosa517@gmail.com?subject=Consulta%20desde%20la%20web&body=Hola%2C%20quisiera%20consultar%20por..." 
-   target="_blank" 
-   rel="noopener noreferrer">
-  Diazzrosa517@gmail.com
-</a></div>
+                <div class="info-texto">Diazzrosa517@gmail.com</div>
             </div>
         </div>
         
@@ -2718,42 +2707,30 @@ Victa: [
             actualizarCarrito();
         }
 
-    var carrito = window.carrito || [];
-window.carrito = carrito;
-
-function actualizarCarrito() {
+       function actualizarCarrito() {
     const cont = document.getElementById('items-carrito');
     const total = document.getElementById('total-precio');
     const cantidad = document.getElementById('cantidad-carrito');
     const totalDiv = document.getElementById('carrito-total');
 
-    if (!cont) return;
-
     cont.innerHTML = '';
     let suma = 0;
     let cantidadTotal = 0;
 
-    if (Array.isArray(carrito)) {
-        carrito.forEach(item => {
-            const div = document.createElement('div');
-            div.className = 'carrito-item';
-            div.innerHTML = `
-                <div class="carrito-item-info">
-                    <div class="carrito-item-nombre">${item.nombre}</div>
-                    <div class="carrito-item-precio">$${item.precio} x ${item.cantidad}</div>
-                </div>
-                <button class="eliminar-item" onclick="eliminarDelCarrito(${item.id})">Eliminar</button>
-            `;
-            cont.appendChild(div);
-            suma += item.precio * item.cantidad;
-            cantidadTotal += item.cantidad;
-        });
-    }
-
-    if (total) total.textContent = suma;
-    if (cantidad) cantidad.textContent = cantidadTotal;
-    if (totalDiv) totalDiv.style.display = suma > 0 ? 'block' : 'none';
-}
+    carrito.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'carrito-item';
+        div.innerHTML = `
+            <div class="carrito-item-info">
+                <div class="carrito-item-nombre">${item.nombre}</div>
+                <div class="carrito-item-precio">$${item.precio} x ${item.cantidad}</div>
+            </div>
+            <button class="eliminar-item" onclick="eliminarDelCarrito(${item.id})">Eliminar</button>
+        `;
+        cont.appendChild(div);
+        suma += item.precio * item.cantidad;
+        cantidadTotal += item.cantidad;
+    });
 
     // === APLICAR DESCUENTO ===
     const { descuento, mensaje } = aplicarDescuento(cantidadTotal);
@@ -2810,24 +2787,15 @@ function actualizarCarrito() {
         }
 
         // ===== INICIALIZAR =====
-const todosLosProductos = window.todosLosProductos || [];
-window.todosLosProductos = todosLosProductos;
-
-if (typeof productosPorCategoria === 'object' && productosPorCategoria !== null) {
-    Object.keys(productosPorCategoria).forEach(categoria => {
-        if (Array.isArray(productosPorCategoria[categoria])) {
+        Object.keys(productosPorCategoria).forEach(categoria => {
             productosPorCategoria[categoria].forEach(producto => {
                 todosLosProductos.push({ ...producto, categoria });
             });
-        }
-    });
-}
+        });
 
-if (typeof coloresTintes !== 'undefined' && Array.isArray(coloresTintes)) {
-    coloresTintes.forEach(color => {
-        todosLosProductos.push({ ...color, categoria: 'colores', esColor: true });
-    });
-}
+        coloresTintes.forEach(color => {
+            todosLosProductos.push({ ...color, categoria: 'colores', esColor: true });
+        });
 
         // ===== SISTEMA DE DESCUENTO POR CANTIDAD =====
 function aplicarDescuento(cantidadTotal) {
@@ -2873,12 +2841,8 @@ setTimeout(() => {
 
         actualizarCarrito();
 
-// Evita que falle si 'carrito' no está declarado en este bloque
-var carrito = window.carrito || [];
-window.carrito = carrito;
-
-// Evita que falle si 'horariosTienda' no está declarado antes
-var horariosTienda = window.horariosTienda || [
+        // ===== CONFIGURACIÓN DE HORARIOS =====
+const horariosTienda = [
     { dia: 'Lunes', apertura: '09:30', cierre: '22:00', estado: 'abierto' },
     { dia: 'Martes', apertura: '09:30', cierre: '22:00', estado: 'abierto' },
     { dia: 'Miércoles', apertura: '09:30', cierre: '22:00', estado: 'abierto' },
@@ -2887,7 +2851,6 @@ var horariosTienda = window.horariosTienda || [
     { dia: 'Sábado', apertura: '09:30', cierre: '22:00', estado: 'abierto' },
     { dia: 'Domingo', apertura: 'Cerrado', cierre: 'Cerrado', estado: 'cerrado' }
 ];
-window.horariosTienda = horariosTienda;
 
 // ===== MOSTRAR UBICACIÓN =====
 function mostrarUbicacion() {
@@ -2898,11 +2861,8 @@ function mostrarUbicacion() {
     });
     
     // Mostrar ubicación
-    const seccionUbicacion = document.getElementById('ubicacion');
-    if (seccionUbicacion) {
-        seccionUbicacion.classList.add('activa');
-        seccionUbicacion.style.display = 'block';
-    }
+    document.getElementById('ubicacion').classList.add('activa');
+    document.getElementById('ubicacion').style.display = 'block';
     
     // Generar horarios
     generarHorarios();
@@ -2913,20 +2873,19 @@ function mostrarUbicacion() {
 // ===== GENERAR HORARIOS =====
 function generarHorarios() {
     const grid = document.getElementById('horarios-grid');
-    if (!grid || !Array.isArray(horariosTienda)) return;
     grid.innerHTML = '';
-
-    const hoy = new Date().getDay();
-    const diaActual = hoy === 0 ? 6 : hoy - 1;
-
+    
+    const hoy = new Date().getDay(); // 0 = Domingo, 1 = Lunes...
+    const diaActual = hoy === 0 ? 6 : hoy - 1; // Ajustar para que lunes sea 0
+    
     horariosTienda.forEach((horario, index) => {
         const esHoy = index === diaActual;
         const claseEstado = horario.estado === 'abierto' ? 'abierto' : 'cerrado';
-        const horaTexto = horario.estado === 'abierto'
-            ? `${horario.apertura} - ${horario.cierre}`
+        const horaTexto = horario.estado === 'abierto' 
+            ? `${horario.apertura} - ${horario.cierre}` 
             : 'Cerrado';
         const estadoTexto = esHoy ? 'Hoy' : (horario.estado === 'abierto' ? 'Abierto' : 'Cerrado');
-
+        
         const item = document.createElement('div');
         item.className = `horario-item ${claseEstado} ${esHoy ? 'especial' : ''}`;
         item.innerHTML = `
@@ -3584,24 +3543,6 @@ function actualizarPreciosEnPantalla() {
 
 // Se ejecuta solo al cargar la página
 window.onload = actualizarPreciosEnPantalla;
-        
-  {
-    const correoTienda = "Diazzrosa517@gmail.com";
-    const asuntoTienda = encodeURIComponent("Consulta desde la web");
-    const cuerpoTienda = encodeURIComponent("Hola, quisiera consultar por...");
-    
-    const enlacesCorreo = document.querySelectorAll(".btn-correo");
-    const esCelular = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-
-    enlacesCorreo.forEach((enlace) => {
-      if (esCelular) {
-        enlace.href = `mailto:${correoTienda}?subject=${asuntoTienda}&body=${cuerpoTienda}`;
-        enlace.removeAttribute("target");
-      } else {
-        enlace.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${correoTienda}&su=${asuntoTienda}&body=${cuerpoTienda}`;
-      }
-    });
-  }
     </script>
 
     <!-- ===== MODAL WHATSAPP ===== -->
