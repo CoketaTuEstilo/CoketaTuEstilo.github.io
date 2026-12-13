@@ -2861,7 +2861,12 @@ setTimeout(() => {
 
         actualizarCarrito();
 
-var horariosTienda = [
+// Evita que falle si 'carrito' no está declarado en este bloque
+var carrito = window.carrito || [];
+window.carrito = carrito;
+
+// Evita que falle si 'horariosTienda' no está declarado antes
+var horariosTienda = window.horariosTienda || [
     { dia: 'Lunes', apertura: '09:30', cierre: '22:00', estado: 'abierto' },
     { dia: 'Martes', apertura: '09:30', cierre: '22:00', estado: 'abierto' },
     { dia: 'Miércoles', apertura: '09:30', cierre: '22:00', estado: 'abierto' },
@@ -2870,6 +2875,7 @@ var horariosTienda = [
     { dia: 'Sábado', apertura: '09:30', cierre: '22:00', estado: 'abierto' },
     { dia: 'Domingo', apertura: 'Cerrado', cierre: 'Cerrado', estado: 'cerrado' }
 ];
+window.horariosTienda = horariosTienda;
 
 // ===== MOSTRAR UBICACIÓN =====
 function mostrarUbicacion() {
@@ -2895,20 +2901,20 @@ function mostrarUbicacion() {
 // ===== GENERAR HORARIOS =====
 function generarHorarios() {
     const grid = document.getElementById('horarios-grid');
-    if (!grid) return;
+    if (!grid || !Array.isArray(horariosTienda)) return;
     grid.innerHTML = '';
-    
-    const hoy = new Date().getDay(); // 0 = Domingo, 1 = Lunes...
-    const diaActual = hoy === 0 ? 6 : hoy - 1; // Ajustar para que lunes sea 0
-    
+
+    const hoy = new Date().getDay();
+    const diaActual = hoy === 0 ? 6 : hoy - 1;
+
     horariosTienda.forEach((horario, index) => {
         const esHoy = index === diaActual;
         const claseEstado = horario.estado === 'abierto' ? 'abierto' : 'cerrado';
-        const horaTexto = horario.estado === 'abierto' 
-            ? `${horario.apertura} - ${horario.cierre}` 
+        const horaTexto = horario.estado === 'abierto'
+            ? `${horario.apertura} - ${horario.cierre}`
             : 'Cerrado';
         const estadoTexto = esHoy ? 'Hoy' : (horario.estado === 'abierto' ? 'Abierto' : 'Cerrado');
-        
+
         const item = document.createElement('div');
         item.className = `horario-item ${claseEstado} ${esHoy ? 'especial' : ''}`;
         item.innerHTML = `
