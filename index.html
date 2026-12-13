@@ -2100,10 +2100,12 @@ body {
                   ? '<button class="agregar-carrito">Agregar al carrito</button>'
                   : `<button class="agregar-carrito" onclick="agregarAlCarrito('${producto.nombre.replace(/'/g, "\\'")}', ${precioMostrar}, event)">Agregar al carrito</button>`;
 
+              const cargaModo = index < 6 ? 'eager' : 'lazy';
+
               card.innerHTML = `
                   <div class="producto-imagen" style="position: relative;">
                       ${etiquetaNoDisponible}
-                      <img src="${producto.imagen}" alt="${producto.nombre}">
+                      <img src="${producto.imagen}" alt="${producto.nombre}" loading="${cargaModo}" decoding="async">
                   </div>
                   <div class="producto-info">
                       <div class="producto-nombre">${producto.nombre}</div>
