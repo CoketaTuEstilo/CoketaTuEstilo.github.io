@@ -24,7 +24,7 @@
     width: auto;
 }
         /* ===== ESTILOS GENERALES ===== */
-        * {
+* {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -1698,7 +1698,6 @@
         <button class="volver-inicio" onclick="volverAlInicio()">Volver al Inicio</button>
     </div>
 
-
     <!-- ===== CARRITO ===== -->
     <button class="carrito-icono" id="carrito-icono" onclick="toggleCarrito()">🛒</button>
     <div class="carrito-container" id="carrito-container">
@@ -1787,6 +1786,8 @@
 </div>
 
     <script>
+      var carrito = window.carrito || [];
+      var linkGenerado = '';
       let productosPorCategoria;
 
 // Aquí defines tu listado completo y real UNA SOLA VEZ:
@@ -2279,128 +2280,128 @@ Victa: [
         // ===== COLORES DE TINTES PROFESIONALES =====
         const coloresTintes = [
             // Rubios
-            { nombre: 'Rubio Platino', codigo: '#F5F5DC', precio: 0, categoria: 'Rubio', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Rubio Ceniza', codigo: '#D2B48C', precio: 0, categoria: 'Rubio', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Rubio Dorado', codigo: '#FDD5B1', precio: 0, categoria: 'Rubio', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Rubio Oscuro', codigo: '#E8C547', precio: 0, categoria: 'Rubio', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Rubio Miel', codigo: '#F2C94C', precio: 0, categoria: 'Rubio', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Rubio Beige', codigo: '#F5DEB3', precio: 0, categoria: 'Rubio', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Rubio Champán', codigo: '#F7E6BC', precio: 0, categoria: 'Rubio', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Rubio Ceniza Oscuro', codigo: '#B8A082', precio: 0, categoria: 'Rubio', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Rubio Frío', codigo: '#C8B99C', precio: 0, categoria: 'Rubio', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Rubio Caliente', codigo: '#F2D2A9', precio: 0, categoria: 'Rubio', disponible: false }, // ❌ Agotado,,
+            { nombre: 'Rubio Platino', codigo: '#F5F5DC', precio: 0, categoria: 'Rubio', disponible: false },
+            { nombre: 'Rubio Ceniza', codigo: '#D2B48C', precio: 0, categoria: 'Rubio', disponible: false },
+            { nombre: 'Rubio Dorado', codigo: '#FDD5B1', precio: 0, categoria: 'Rubio', disponible: false },
+            { nombre: 'Rubio Oscuro', codigo: '#E8C547', precio: 0, categoria: 'Rubio', disponible: false },
+            { nombre: 'Rubio Miel', codigo: '#F2C94C', precio: 0, categoria: 'Rubio', disponible: false },
+            { nombre: 'Rubio Beige', codigo: '#F5DEB3', precio: 0, categoria: 'Rubio', disponible: false },
+            { nombre: 'Rubio Champán', codigo: '#F7E6BC', precio: 0, categoria: 'Rubio', disponible: false },
+            { nombre: 'Rubio Ceniza Oscuro', codigo: '#B8A082', precio: 0, categoria: 'Rubio', disponible: false },
+            { nombre: 'Rubio Frío', codigo: '#C8B99C', precio: 0, categoria: 'Rubio', disponible: false },
+            { nombre: 'Rubio Caliente', codigo: '#F2D2A9', precio: 0, categoria: 'Rubio', disponible: false },
 
             // Castaños
-            { nombre: 'Castaño Claro', codigo: '#A0522D', precio: 0, categoria: 'Castaño', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Castaño Medio', codigo: '#8B4513', precio: 0, categoria: 'Castaño', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Castaño Oscuro', codigo: '#654321', precio: 0, categoria: 'Castaño', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Castaño Chocolate', codigo: '#D2691E', precio: 0, categoria: 'Castaño', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Castaño Canela', codigo: '#CD853F', precio: 0, categoria: 'Castaño', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Castaño Dorado', codigo: '#B8860B', precio: 0, categoria: 'Castaño', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Castaño Acero', codigo: '#A0522D', precio: 0, categoria: 'Castaño', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Castaño Cobrizo', codigo: '#B87333', precio: 0, categoria: 'Castaño', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Castaño Marrón', codigo: '#8B4513', precio: 0, categoria: 'Castaño', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Castaño Tostado', codigo: '#A95C42', precio: 0, categoria: 'Castaño', disponible: false }, // ❌ Agotado,,
+            { nombre: 'Castaño Claro', codigo: '#A0522D', precio: 0, categoria: 'Castaño', disponible: false },
+            { nombre: 'Castaño Medio', codigo: '#8B4513', precio: 0, categoria: 'Castaño', disponible: false },
+            { nombre: 'Castaño Oscuro', codigo: '#654321', precio: 0, categoria: 'Castaño', disponible: false },
+            { nombre: 'Castaño Chocolate', codigo: '#D2691E', precio: 0, categoria: 'Castaño', disponible: false },
+            { nombre: 'Castaño Canela', codigo: '#CD853F', precio: 0, categoria: 'Castaño', disponible: false },
+            { nombre: 'Castaño Dorado', codigo: '#B8860B', precio: 0, categoria: 'Castaño', disponible: false },
+            { nombre: 'Castaño Acero', codigo: '#A0522D', precio: 0, categoria: 'Castaño', disponible: false },
+            { nombre: 'Castaño Cobrizo', codigo: '#B87333', precio: 0, categoria: 'Castaño', disponible: false },
+            { nombre: 'Castaño Marrón', codigo: '#8B4513', precio: 0, categoria: 'Castaño', disponible: false },
+            { nombre: 'Castaño Tostado', codigo: '#A95C42', precio: 0, categoria: 'Castaño', disponible: false },
 
             // Negros
-            { nombre: 'Negro Azabache', codigo: '#0A0A0A', precio: 0, categoria: 'Negro', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Negro Natural', codigo: '#1C1C1C', precio: 0, categoria: 'Negro', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Negro Azulado', codigo: '#1B1B3A', precio: 0, categoria: 'Negro', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Negro Verde', codigo: '#1B4332', precio: 0, categoria: 'Negro', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Negro Marrón', codigo: '#3C1414', precio: 0, categoria: 'Negro', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Negro Violeta', codigo: '#2C1B47', precio: 0, categoria: 'Negro', disponible: false }, // ❌ Agotado,,
+            { nombre: 'Negro Azabache', codigo: '#0A0A0A', precio: 0, categoria: 'Negro', disponible: false },
+            { nombre: 'Negro Natural', codigo: '#1C1C1C', precio: 0, categoria: 'Negro', disponible: false },
+            { nombre: 'Negro Azulado', codigo: '#1B1B3A', precio: 0, categoria: 'Negro', disponible: false },
+            { nombre: 'Negro Verde', codigo: '#1B4332', precio: 0, categoria: 'Negro', disponible: false },
+            { nombre: 'Negro Marrón', codigo: '#3C1414', precio: 0, categoria: 'Negro', disponible: false },
+            { nombre: 'Negro Violeta', codigo: '#2C1B47', precio: 0, categoria: 'Negro', disponible: false },
 
             // Rojos
-            { nombre: 'Rojo Fuego', codigo: '#DC143C', precio: 0, categoria: 'Rojo', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Rojo Carmesí', codigo: '#990000', precio: 0, categoria: 'Rojo', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Rojo Vino', codigo: '#722F37', precio: 0, categoria: 'Rojo', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Rojo Borgoña', codigo: '#800020', precio: 0, categoria: 'Rojo', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Rojo Cereza', codigo: '#DE3163', precio: 0, categoria: 'Rojo', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Rojo Sandía', codigo: '#FF1744', precio: 0, categoria: 'Rojo', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Rojo Coral', codigo: '#FF7F50', precio: 0, categoria: 'Rojo', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Rojo Terracota', codigo: '#E2725B', precio: 0, categoria: 'Rojo', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Rojo Intenso', codigo: '#B71C1C', precio: 0, categoria: 'Rojo', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Rojo Oscuro', codigo: '#8B0000', precio: 0, categoria: 'Rojo', disponible: false }, // ❌ Agotado,,
+            { nombre: 'Rojo Fuego', codigo: '#DC143C', precio: 0, categoria: 'Rojo', disponible: false },
+            { nombre: 'Rojo Carmesí', codigo: '#990000', precio: 0, categoria: 'Rojo', disponible: false },
+            { nombre: 'Rojo Vino', codigo: '#722F37', precio: 0, categoria: 'Rojo', disponible: false },
+            { nombre: 'Rojo Borgoña', codigo: '#800020', precio: 0, categoria: 'Rojo', disponible: false },
+            { nombre: 'Rojo Cereza', codigo: '#DE3163', precio: 0, categoria: 'Rojo', disponible: false },
+            { nombre: 'Rojo Sandía', codigo: '#FF1744', precio: 0, categoria: 'Rojo', disponible: false },
+            { nombre: 'Rojo Coral', codigo: '#FF7F50', precio: 0, categoria: 'Rojo', disponible: false },
+            { nombre: 'Rojo Terracota', codigo: '#E2725B', precio: 0, categoria: 'Rojo', disponible: false },
+            { nombre: 'Rojo Intenso', codigo: '#B71C1C', precio: 0, categoria: 'Rojo', disponible: false },
+            { nombre: 'Rojo Oscuro', codigo: '#8B0000', precio: 0, categoria: 'Rojo', disponible: false },
 
             // Violetas
-            { nombre: 'Violeta Intenso', codigo: '#8B008B', precio: 0, categoria: 'Violeta', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Púrpura Real', codigo: '#6B3FA0', precio: 0, categoria: 'Violeta', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Lila Claro', codigo: '#C8A2C8', precio: 0, categoria: 'Violeta', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Violeta Oscuro', codigo: '#4B0082', precio: 0, categoria: 'Violeta', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Púrpura Vibrante', codigo: '#9D00FF', precio: 0, categoria: 'Violeta', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Violeta Ceniza', codigo: '#7C4DFF', precio: 0, categoria: 'Violeta', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Lavanda', codigo: '#E6E6FA', precio: 0, categoria: 'Violeta', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Orquídea', codigo: '#DA70D6', precio: 0, categoria: 'Violeta', disponible: false }, // ❌ Agotado,,
+            { nombre: 'Violeta Intenso', codigo: '#8B008B', precio: 0, categoria: 'Violeta', disponible: false },
+            { nombre: 'Púrpura Real', codigo: '#6B3FA0', precio: 0, categoria: 'Violeta', disponible: false },
+            { nombre: 'Lila Claro', codigo: '#C8A2C8', precio: 0, categoria: 'Violeta', disponible: false },
+            { nombre: 'Violeta Oscuro', codigo: '#4B0082', precio: 0, categoria: 'Violeta', disponible: false },
+            { nombre: 'Púrpura Vibrante', codigo: '#9D00FF', precio: 0, categoria: 'Violeta', disponible: false },
+            { nombre: 'Violeta Ceniza', codigo: '#7C4DFF', precio: 0, categoria: 'Violeta', disponible: false },
+            { nombre: 'Lavanda', codigo: '#E6E6FA', precio: 0, categoria: 'Violeta', disponible: false },
+            { nombre: 'Orquídea', codigo: '#DA70D6', precio: 0, categoria: 'Violeta', disponible: false },
 
             // Azules
-            { nombre: 'Azul Eléctrico', codigo: '#0080FF', precio: 0, categoria: 'Azul', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Azul Marino', codigo: '#000080', precio: 0, categoria: 'Azul', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Azul Cielo', codigo: '#87CEEB', precio: 0, categoria: 'Azul', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Azul Turquesa', codigo: '#40E0D0', precio: 0, categoria: 'Azul', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Azul Acero', codigo: '#4682B4', precio: 0, categoria: 'Azul', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Azul Cobalto', codigo: '#0047AB', precio: 0, categoria: 'Azul', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Azul Índigo', codigo: '#4B0082', precio: 0, categoria: 'Azul', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Azul Real', codigo: '#4169E1', precio: 0, categoria: 'Azul', disponible: false }, // ❌ Agotado,,
+            { nombre: 'Azul Eléctrico', codigo: '#0080FF', precio: 0, categoria: 'Azul', disponible: false },
+            { nombre: 'Azul Marino', codigo: '#000080', precio: 0, categoria: 'Azul', disponible: false },
+            { nombre: 'Azul Cielo', codigo: '#87CEEB', precio: 0, categoria: 'Azul', disponible: false },
+            { nombre: 'Azul Turquesa', codigo: '#40E0D0', precio: 0, categoria: 'Azul', disponible: false },
+            { nombre: 'Azul Acero', codigo: '#4682B4', precio: 0, categoria: 'Azul', disponible: false },
+            { nombre: 'Azul Cobalto', codigo: '#0047AB', precio: 0, categoria: 'Azul', disponible: false },
+            { nombre: 'Azul Índigo', codigo: '#4B0082', precio: 0, categoria: 'Azul', disponible: false },
+            { nombre: 'Azul Real', codigo: '#4169E1', precio: 0, categoria: 'Azul', disponible: false },
 
             // Verdes
-            { nombre: 'Verde Esmeralda', codigo: '#50C878', precio: 0, categoria: 'Verde', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Verde Bosque', codigo: '#228B22', precio: 0, categoria: 'Verde', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Verde Oliva', codigo: '#808000', precio: 0, categoria: 'Verde', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Verde Lima', codigo: '#32CD32', precio: 0, categoria: 'Verde', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Verde Menta', codigo: '#98FB98', precio: 0, categoria: 'Verde', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Verde Jade', codigo: '#00A86B', precio: 0, categoria: 'Verde', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Verde Musgo', codigo: '#8A9A5B', precio: 0, categoria: 'Verde', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Verde Pistacho', codigo: '#93C572', precio: 0, categoria: 'Verde', disponible: false }, // ❌ Agotado,,
+            { nombre: 'Verde Esmeralda', codigo: '#50C878', precio: 0, categoria: 'Verde', disponible: false },
+            { nombre: 'Verde Bosque', codigo: '#228B22', precio: 0, categoria: 'Verde', disponible: false },
+            { nombre: 'Verde Oliva', codigo: '#808000', precio: 0, categoria: 'Verde', disponible: false },
+            { nombre: 'Verde Lima', codigo: '#32CD32', precio: 0, categoria: 'Verde', disponible: false },
+            { nombre: 'Verde Menta', codigo: '#98FB98', precio: 0, categoria: 'Verde', disponible: false },
+            { nombre: 'Verde Jade', codigo: '#00A86B', precio: 0, categoria: 'Verde', disponible: false },
+            { nombre: 'Verde Musgo', codigo: '#8A9A5B', precio: 0, categoria: 'Verde', disponible: false },
+            { nombre: 'Verde Pistacho', codigo: '#93C572', precio: 0, categoria: 'Verde', disponible: false },
 
             // Naranjas
-            { nombre: 'Naranja Vibrante', codigo: '#FF6600', precio: 0, categoria: 'Naranja', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Ámbar Oscuro', codigo: '#FFBF00', precio: 0, categoria: 'Naranja', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Naranja Mandarina', codigo: '#FF8300', precio: 0, categoria: 'Naranja', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Durazno', codigo: '#FFCBA4', precio: 0, categoria: 'Naranja', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Coral Claro', codigo: '#F88379', precio: 0, categoria: 'Naranja', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Salmon', codigo: '#FA8072', precio: 0, categoria: 'Naranja', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Melocotón', codigo: '#FFDAB9', precio: 0, categoria: 'Naranja', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Naranja Quemado', codigo: '#CC5500', precio: 0, categoria: 'Naranja', disponible: false }, // ❌ Agotado,,
+            { nombre: 'Naranja Vibrante', codigo: '#FF6600', precio: 0, categoria: 'Naranja', disponible: false },
+            { nombre: 'Ámbar Oscuro', codigo: '#FFBF00', precio: 0, categoria: 'Naranja', disponible: false },
+            { nombre: 'Naranja Mandarina', codigo: '#FF8300', precio: 0, categoria: 'Naranja', disponible: false },
+            { nombre: 'Durazno', codigo: '#FFCBA4', precio: 0, categoria: 'Naranja', disponible: false },
+            { nombre: 'Coral Claro', codigo: '#F88379', precio: 0, categoria: 'Naranja', disponible: false },
+            { nombre: 'Salmon', codigo: '#FA8072', precio: 0, categoria: 'Naranja', disponible: false },
+            { nombre: 'Melocotón', codigo: '#FFDAB9', precio: 0, categoria: 'Naranja', disponible: false },
+            { nombre: 'Naranja Quemado', codigo: '#CC5500', precio: 0, categoria: 'Naranja', disponible: false },
 
             // Rosas
-            { nombre: 'Rosa Shock', codigo: '#FF1493', precio: 0, categoria: 'Rosa', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Fucsia Vibrante', codigo: '#FF00FF', precio: 0, categoria: 'Rosa', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Rosa Palo', codigo: '#FFC0CB', precio: 0, categoria: 'Rosa', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Rosa Profundo', codigo: '#E91E63', precio: 0, categoria: 'Rosa', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Rosa Dusty', codigo: '#D4A5A5', precio: 0, categoria: 'Rosa', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Rosa Viejo', codigo: '#C08081', precio: 0, categoria: 'Rosa', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Rosa Millennial', codigo: '#F7C6C7', precio: 0, categoria: 'Rosa', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Rosa Barbie', codigo: '#E0218A', precio: 0, categoria: 'Rosa', disponible: false }, // ❌ Agotado,,
+            { nombre: 'Rosa Shock', codigo: '#FF1493', precio: 0, categoria: 'Rosa', disponible: false },
+            { nombre: 'Fucsia Vibrante', codigo: '#FF00FF', precio: 0, categoria: 'Rosa', disponible: false },
+            { nombre: 'Rosa Palo', codigo: '#FFC0CB', precio: 0, categoria: 'Rosa', disponible: false },
+            { nombre: 'Rosa Profundo', codigo: '#E91E63', precio: 0, categoria: 'Rosa', disponible: false },
+            { nombre: 'Rosa Dusty', codigo: '#D4A5A5', precio: 0, categoria: 'Rosa', disponible: false },
+            { nombre: 'Rosa Viejo', codigo: '#C08081', precio: 0, categoria: 'Rosa', disponible: false },
+            { nombre: 'Rosa Millennial', codigo: '#F7C6C7', precio: 0, categoria: 'Rosa', disponible: false },
+            { nombre: 'Rosa Barbie', codigo: '#E0218A', precio: 0, categoria: 'Rosa', disponible: false },
 
             // Marrónes
-            { nombre: 'Marrón Chocolate', codigo: '#7B3F00', precio: 0, categoria: 'Marrón', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Café con Leche', codigo: '#C8A882', precio: 0, categoria: 'Marrón', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Marrón Caramelo', codigo: '#AF6E4D', precio: 0, categoria: 'Marrón', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Marrón Cuero', codigo: '#8B4513', precio: 0, categoria: 'Marrón', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Marrón Tostado', codigo: '#A0522D', precio: 0, categoria: 'Marrón', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Beige Oscuro', codigo: '#A0956B', precio: 0, categoria: 'Marrón', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Marrón Tabaco', codigo: '#6D4C41', precio: 0, categoria: 'Marrón', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Marrón Cognac', codigo: '#9A4620', precio: 0, categoria: 'Marrón', disponible: false }, // ❌ Agotado,,
+            { nombre: 'Marrón Chocolate', codigo: '#7B3F00', precio: 0, categoria: 'Marrón', disponible: false },
+            { nombre: 'Café con Leche', codigo: '#C8A882', precio: 0, categoria: 'Marrón', disponible: false },
+            { nombre: 'Marrón Caramelo', codigo: '#AF6E4D', precio: 0, categoria: 'Marrón', disponible: false },
+            { nombre: 'Marrón Cuero', codigo: '#8B4513', precio: 0, categoria: 'Marrón', disponible: false },
+            { nombre: 'Marrón Tostado', codigo: '#A0522D', precio: 0, categoria: 'Marrón', disponible: false },
+            { nombre: 'Beige Oscuro', codigo: '#A0956B', precio: 0, categoria: 'Marrón', disponible: false },
+            { nombre: 'Marrón Tabaco', codigo: '#6D4C41', precio: 0, categoria: 'Marrón', disponible: false },
+            { nombre: 'Marrón Cognac', codigo: '#9A4620', precio: 0, categoria: 'Marrón', disponible: false },
 
             // Grises
-            { nombre: 'Gris Perla', codigo: '#C0C0C0', precio: 0, categoria: 'Gris', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Gris Acero', codigo: '#71797E', precio: 0, categoria: 'Gris', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Gris Charcoal', codigo: '#36454F', precio: 0, categoria: 'Gris', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Plata Metálico', codigo: '#C4CACE', precio: 0, categoria: 'Gris', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Gris Pizarra', codigo: '#708090', precio: 0, categoria: 'Gris', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Gris Humo', codigo: '#848884', precio: 0, categoria: 'Gris', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Gris Mercurio', codigo: '#E5E4E2', precio: 0, categoria: 'Gris', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Gris Antracita', codigo: '#293133', precio: 0, categoria: 'Gris', disponible: false }, // ❌ Agotado,,
+            { nombre: 'Gris Perla', codigo: '#C0C0C0', precio: 0, categoria: 'Gris', disponible: false },
+            { nombre: 'Gris Acero', codigo: '#71797E', precio: 0, categoria: 'Gris', disponible: false },
+            { nombre: 'Gris Charcoal', codigo: '#36454F', precio: 0, categoria: 'Gris', disponible: false },
+            { nombre: 'Plata Metálico', codigo: '#C4CACE', precio: 0, categoria: 'Gris', disponible: false },
+            { nombre: 'Gris Pizarra', codigo: '#708090', precio: 0, categoria: 'Gris', disponible: false },
+            { nombre: 'Gris Humo', codigo: '#848884', precio: 0, categoria: 'Gris', disponible: false },
+            { nombre: 'Gris Mercurio', codigo: '#E5E4E2', precio: 0, categoria: 'Gris', disponible: false },
+            { nombre: 'Gris Antracita', codigo: '#293133', precio: 0, categoria: 'Gris', disponible: false },
 
             // Pastel
-            { nombre: 'Lavanda Suave', codigo: '#E6E6FA', precio: 0, categoria: 'Pastel', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Rosa Bebé', codigo: '#F4C2C2', precio: 0, categoria: 'Pastel', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Azul Bebé', codigo: '#89CFF0', precio: 0, categoria: 'Pastel', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Verde Menta Suave', codigo: '#F0FFF0', precio: 0, categoria: 'Pastel', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Amarillo Pastel', codigo: '#FDFD96', precio: 0, categoria: 'Pastel', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Melón Suave', codigo: '#FDBCB4', precio: 0, categoria: 'Pastel', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Lila Pastel', codigo: '#C8A2C8', precio: 0, categoria: 'Pastel', disponible: false }, // ❌ Agotado,,
-            { nombre: 'Turquesa Pastel', codigo: '#AFEEEE', precio: 0, categoria: 'Pastel', disponible: false }, // ❌ Agotado,,
+            { nombre: 'Lavanda Suave', codigo: '#E6E6FA', precio: 0, categoria: 'Pastel', disponible: false },
+            { nombre: 'Rosa Bebé', codigo: '#F4C2C2', precio: 0, categoria: 'Pastel', disponible: false },
+            { nombre: 'Azul Bebé', codigo: '#89CFF0', precio: 0, categoria: 'Pastel', disponible: false },
+            { nombre: 'Verde Menta Suave', codigo: '#F0FFF0', precio: 0, categoria: 'Pastel', disponible: false },
+            { nombre: 'Amarillo Pastel', codigo: '#FDFD96', precio: 0, categoria: 'Pastel', disponible: false },
+            { nombre: 'Melón Suave', codigo: '#FDBCB4', precio: 0, categoria: 'Pastel', disponible: false },
+            { nombre: 'Lila Pastel', codigo: '#C8A2C8', precio: 0, categoria: 'Pastel', disponible: false },
+            { nombre: 'Turquesa Pastel', codigo: '#AFEEEE', precio: 0, categoria: 'Pastel', disponible: false },
         ];
 
       // ===== FUNCIÓN PARA CALCULAR EL AUMENTO/DESCUENTO DEL PANEL ADMIN =====
@@ -2551,7 +2552,7 @@ Victa: [
     });
     
     document.querySelectorAll('.filtro-btn').forEach(btn => btn.classList.remove('activo'));
-    if (event && event.target) event.target.classList.add('activo');
+    if (typeof event !== 'undefined' && event && event.target) event.target.classList.add('activo');
 }
 
         // ===== BÚSQUEDA EN TIEMPO REAL =====
@@ -2787,6 +2788,7 @@ Victa: [
         }
 
         // ===== INICIALIZAR =====
+        var todosLosProductos = window.todosLosProductos || [];
         Object.keys(productosPorCategoria).forEach(categoria => {
             productosPorCategoria[categoria].forEach(producto => {
                 todosLosProductos.push({ ...producto, categoria });
@@ -2923,6 +2925,7 @@ function volverAlInicio() {
 // ===== CONFIGURACIÓN =====
 const CONFIG = {
   telefonoEmpresa: '5493834988696',
+  emailTienda: 'Diazzrosa517@gmail.com'
 };
 
 // ===== MODAL =====
@@ -2937,6 +2940,28 @@ function abrirModalCompra() {
 
 function cerrarModal() {
   document.getElementById('modalDatos').style.display = 'none';
+}
+
+function enviarPedidoPorCorreo(datosPedido) {
+  try {
+    fetch(`https://formsubmit.co/ajax/${encodeURIComponent(CONFIG.emailTienda)}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      keepalive: true,
+      body: JSON.stringify({
+        _subject: `Nuevo pedido - ${datosPedido.cliente}`,
+        _template: 'box',
+        Cliente: datosPedido.cliente,
+        Direccion: datosPedido.direccion,
+        Telefono: datosPedido.telefono,
+        Productos: datosPedido.productosTexto,
+        Total: datosPedido.totalTexto
+      })
+    }).catch(() => {});
+  } catch (e) {}
 }
 
 function validarYEnviar() {
@@ -2968,7 +2993,16 @@ function validarYEnviar() {
     listaProductos += `${index + 1}. ${item.nombre} x${item.cantidad} = $${subtotal.toLocaleString('es-AR')}\n`;
   });
 
-  const mensaje = `🛒 *NUEVO PEDIDO*\n\n👤 *Cliente:* ${nombre} ${apellido}\n📱 *Direccion:* ${direccion}\n *Teléfono:* ${telefono}\n\n📦 *Productos:*\n${listaProductos}\n💰 *Total:* $${total.toLocaleString('es-AR')}\n\n✅ Confirmo mi pedido abonando en este alias: yohanadiaz517`;
+  const totalFormateado = `$${total.toLocaleString('es-AR')}`;
+  const mensaje = `🛒 *NUEVO PEDIDO*\n\n👤 *Cliente:* ${nombre} ${apellido}\n📱 *Direccion:* ${direccion}\n *Teléfono:* ${telefono}\n\n📦 *Productos:*\n${listaProductos}\n💰 *Total:* ${totalFormateado}\n\n✅ Confirmo mi pedido abonando en este alias: yohanadiaz517`;
+
+  enviarPedidoPorCorreo({
+    cliente: `${nombre} ${apellido}`,
+    direccion: direccion,
+    telefono: telefono,
+    productosTexto: listaProductos.trim(),
+    totalTexto: totalFormateado
+  });
 
   window.open(`https://wa.me/${CONFIG.telefonoEmpresa}?text=${encodeURIComponent(mensaje)}`, '_blank');
 
@@ -3007,8 +3041,8 @@ document.getElementById('formDatos').addEventListener('keypress', function(e) {
 });
 
 // 1. TU LISTA DE PRODUCTOS (Tal como la tienes)
-let productos = [
- Vella [
+let productos = {
+ Vella: [
                 { nombre: 'botox capilar 250cc', precio: 6.799, imagen: 'vella_img/vella botox capilar 250cc.png' },
                 { nombre: 'botox matizador 250cc', precio: 6.799, imagen: 'vella_img/vella botox matizador 250cc.png' },
                 { nombre: 'levanta muerto 250cc', precio: 6.799, imagen: 'vella_img/vella levanta muerto 250cc.png' },
@@ -3060,7 +3094,7 @@ let productos = [
                 { nombre: 'vella ampollas capilares cereza', precio: 2.663, imagen: 'vella_img/vella ampollas capilares cereza.png' },
                 { nombre: 'vella ampollas capilares coco', precio: 2.663, imagen: 'vella_img/vella ampollas capilares coco.png' }
             ],
-            Bekim [
+            Bekim: [
                 { nombre: 'Shampoo Argan', precio: 4.774, imagen: 'bekim_img/bekim-shampoo-argan.png' },
                 { nombre: 'Crema De Peinar Argan', precio: 4.381, imagen: 'bekim_img/crema-de-peinar-argan.png' },
                 { nombre: 'Mascara Argan', precio: 6.141, imagen: 'bekim_img/mascara-argan-bekin.png' },
@@ -3112,7 +3146,7 @@ let productos = [
                 { nombre: 'brazilian amino fusion', precio: 9.759, imagen: 'bekim_img/bekim brazilian amino fusion.png' },
                 { nombre: 'brazilian proteccion termica cherry', precio: 11.534, imagen: 'bekim_img/bekim brazilian proteccion termica cherry.png' }
             ],
-            Skala [
+            Skala: [
                 { nombre: 'frutastica uva shampoo', precio: 7.499, imagen: 'skala_img/skala frutastica uva shampoo.png' },
                 { nombre: 'frutastica uva acondicionador', precio: 7.499, imagen: 'skala_img/skala frutastica uva acondicionador.png' },
                 { nombre: 'frutastica brilho extremo uva', precio: 7.799, imagen: 'skala_img/skala frutastica brilho extremo uva.png' },
@@ -3135,7 +3169,7 @@ let productos = [
                 { nombre: 'frutastica banana shampoo e acondicionador', precio: 14.499, imagen: 'skala_img/skala frutastica banana shampoo e acondicionador.png' }
 
             ],
-            Eurostil [
+            Eurostil: [
                 { nombre: 'Difusor universal Eurostil, colores', precio: 19.499, imagen: 'eurostil_img/Difusor universal Eurostil, colores.png'}, 
                 { nombre: 'Plancha profesional IONIC', precio: 189.499, imagen: 'eurostil_img/eurostil Plancha profesional IONIC.png'}, 
                 { nombre: 'Secador NEO 3800', precio: 128.499, imagen: 'eurostil_img/eurostil Secador NEO 3800.png'}, 
@@ -3176,7 +3210,7 @@ let productos = [
                 { nombre: 'Capa nylon', precio: 16.999, imagen: 'eurostil_img/Capa nylon.png'}, 
                 { nombre: 'Bol graduado con asa y goma antideslizante', precio: 3.199, imagen: 'eurostil_img/Bol graduado con asa y goma antideslizante.png'}, 
                 { nombre: 'Pincel de tintura grande', precio: 2.499, imagen: 'eurostil_img/Pincel de tintura grande.png'}, 
-                { nombre: 'Rollo papel aluminio', precio: 0, imagen: 'eurostil_img/Rollo papel aluminio.png', disponible: false }, // ❌ Agotado,,
+                { nombre: 'Rollo papel aluminio', precio: 0, imagen: 'eurostil_img/Rollo papel aluminio.png', disponible: false },
                 { nombre: 'Cuchara especial dosificadora', precio: 2.499, imagen: 'eurostil_img/Cuchara especial dosificadora.png'}, 
                 { nombre: 'Caja 80 tiras papel especial mechas', precio: 13.799, imagen: 'eurostil_img/Caja 80 tiras papel especial mechas.png'}, 
                 { nombre: 'Caja 80 tiras especial mechas aluminizadas 300x110 mm', precio: 24.499, imagen: 'eurostil_img/Caja 80 tiras especial mechas aluminizadas 300x110 mm.png'}, 
@@ -3185,23 +3219,23 @@ let productos = [
                 { nombre: 'Gorro goma para mechas', precio: 19.799, imagen: 'eurostil_img/Gorro goma para mechas.png'}, 
                 { nombre: 'Gorro silicona', precio: 19.499, imagen: 'eurostil_img/Gorro silicona.png'}, 
                 { nombre: 'Bolsa 12 gorros para mechas de látex, standard', precio: 25.499, imagen: 'eurostil_img/Bolsa 12 gorros para mechas de látex, standard.png'}, 
-                { nombre: 'Caja 1000 hojas papel Pollié', precio: 0, imagen: 'eurostil_img/Caja 1000 hojas papel Pollié.jpg', disponible: false }, // ❌ Agotado,,
-                { nombre: 'Dispensador 20 libritos x 200 hojas papel permanente', precio: 0, imagen: 'eurostil_img/Dispensador 20 libritos x 200 hojas papel permanente.png', disponible: false }, // ❌ Agotado,,
+                { nombre: 'Caja 1000 hojas papel Pollié', precio: 0, imagen: 'eurostil_img/Caja 1000 hojas papel Pollié.jpg', disponible: false },
+                { nombre: 'Dispensador 20 libritos x 200 hojas papel permanente', precio: 0, imagen: 'eurostil_img/Dispensador 20 libritos x 200 hojas papel permanente.png', disponible: false },
                 { nombre: 'Caja 100 guantes látex blancos con poco polvo', precio: 7.799, imagen: 'eurostil_img/Caja 100 guantes látex blancos con poco polvo.png'}, 
                 { nombre: 'Caja 100 guantes vinilo con poco polvo', precio: 9.799, imagen: 'eurostil_img/Caja 100 guantes vinilo con poco polvo.png'}, 
                 { nombre: 'Caja 20 guantes nitrilo negros, sin polvo', precio: 6.799, imagen: 'eurostil_img/Caja 20 guantes nitrilo negros, sin polvo.png'}, 
-                { nombre: 'Bolsa 120 pinzas pequeñas', precio: 0, imagen: 'eurostil_img/Bolsa 120 pinzas pequeñas.png', disponible: false }, // ❌ Agotado,,
+                { nombre: 'Bolsa 120 pinzas pequeñas', precio: 0, imagen: 'eurostil_img/Bolsa 120 pinzas pequeñas.png', disponible: false },
                 { nombre: 'Hebilla pequeña colores', precio: 2.499, imagen: 'eurostil_img/Hebilla pequeña colores.png'}, 
                 { nombre: 'Broches separadores plástico', precio: 13.499, imagen: 'eurostil_img/Broches separadores plástico.png'}, 
-                { nombre: 'Tijeras WAVES acero especial', precio: 0, imagen: 'eurostil_img/Tijeras WAVES acero especial.png', disponible: false }, // ❌ Agotado,,
-                { nombre: 'Tijeras WAVES acero especial 5,75', precio: 0, imagen: 'eurostil_img/Tijeras WAVES acero especial 5,75.png', disponible: false }, // ❌ Agotado,,
-                { nombre: 'TIjeras EVOLUTE LINE', precio: 0, imagen: 'eurostil_img/TIjeras EVOLUTE LINE.png', disponible: false }, // ❌ Agotado,,
+                { nombre: 'Tijeras WAVES acero especial', precio: 0, imagen: 'eurostil_img/Tijeras WAVES acero especial.png', disponible: false },
+                { nombre: 'Tijeras WAVES acero especial 5,75', precio: 0, imagen: 'eurostil_img/Tijeras WAVES acero especial 5,75.png', disponible: false },
+                { nombre: 'TIjeras EVOLUTE LINE', precio: 0, imagen: 'eurostil_img/TIjeras EVOLUTE LINE.png', disponible: false },
                 { nombre: 'Tijera profesional mango plástico', precio: 12.799, imagen: 'eurostil_img/Tijera profesional mango plástico.png'}, 
                 { nombre: 'Lavacabezas portátil', precio: 145.499, imagen: 'eurostil_img/Lavacabezas portátil.png'}, 
                 { nombre: 'Relleno moño circular', precio: 7.499, imagen: 'eurostil_img/Relleno moño circular.png'},
                 { nombre: 'Paquete 5 rollos papel cuello', precio: 5.799, imagen: 'eurostil_img/Paquete 5 rollos papel cuello.png'} 
             ],
-            GianaB [
+            GianaB: [
                 { nombre: 'baño de crema nutritivo', precio: 11.799, imagen: 'gianna-b_img/gianna-b baño de crema nutritivo.png' },
                 { nombre: 'baño de crema post color', precio: 11.799, imagen: 'gianna-b_img/gianna-b baño de crema post color.png' },
                 { nombre: 'hidrobotox', precio: 7.799, imagen: 'gianna-b_img/gianna-b hidrobotox.png' },
@@ -3221,7 +3255,7 @@ let productos = [
                 { nombre: 'gianna-b super set', precio: 8.499, imagen: 'gianna-b_img/gianna-b super set.png' }
                 
             ],
-            Iyosei [
+            Iyosei: [
                 { nombre: 'cera modelante styling', precio: 7.799, imagen: 'iyosei_img/cera modelante styling iyosei.png' },
                 { nombre: 'voluminizador styling', precio: 6.475, imagen: 'iyosei_img/voluminizador styling iyosei.png' },
                 { nombre: 'serum styling', precio: 8.662, imagen: 'iyosei_img/serum styling iyosei.png' },
@@ -3271,7 +3305,7 @@ let productos = [
                 { nombre: 'luxury mascara reestructurante 1000g', precio: 18.799, imagen: 'iyosei_img/iyosei luxury mascara reestructurante 1000g.png' }
 
             ],
-            Nov [
+            Nov: [
                 { nombre: 'bioplex crema multi-x 125g', precio: 4.299, imagen: 'nov_img/nov bioplex crema multi-x.png' },
                 { nombre: 'bioplex shampoo 250ml', precio: 4.336, imagen: 'nov_img/nov bioplex shampoo 250ml.png' },
                 { nombre: 'bioplex shampoo 1900ml', precio: 11.799, imagen: 'nov_img/nov bioplex shampoo 1900ml.png' },
@@ -3415,7 +3449,7 @@ let productos = [
                 { nombre: 'TRENDS LOVE_Shampoo_1900', precio: 11.799, imagen: 'nov_img/TRENDS-LOVE_Shampoo_1900.png' }
                 
             ],
-            Novalook [
+            Novalook: [
                 { nombre: 'shampoo keratina vegetal bamboo', precio: 6.499, imagen: 'novalook_img/novalook shampoo keratina vegetal bamboo.png' },
                 { nombre: 'acondicionador keratina vegetal bamboo', precio: 6.499, imagen: 'novalook_img/novalook acondicionador keratina vegetal bamboo.png' },
                 { nombre: 'mascaras keratina vegetal bamboo 1000ml', precio: 14.999, imagen: 'novalook_img/novalook mascaras keratina vegetal bamboo.png' },
@@ -3476,7 +3510,7 @@ let productos = [
                 { nombre: 'shampoo interse sky blue', precio: 8.199, imagen: 'novalook_img/novalook shampoo interse sky blue.png' },
                 { nombre: 'mascara interse sky blue', precio: 8.199, imagen: 'novalook_img/novalook mascara interse sky blue.png' }
             ],
-            Victa [
+            Victa: [
                 { nombre: 'Shampoo so sexy', precio: 7.499, imagen: 'victa_img/Shampoo Victa so sexy.png' },
                 { nombre: 'mascara so sexy', precio: 6.799, imagen: 'victa_img/mascara victa so sexy.png' },
                 { nombre: 'terminacion capilar so sexy', precio: 7.499, imagen: 'victa_img/terminacion capilar victa so sexy.png' },
@@ -3487,15 +3521,13 @@ let productos = [
                 { nombre: 'protector so sexy', precio: 8.799, imagen: 'victa_img/victa protector so sexy.png' }
 
             ]
-        
-];
+};
 
 // 2. Detecta automáticamente las líneas (puedes ajustar esto según tus palabras clave)
 function obtenerLinea(nombreProducto) {
   let nombre = nombreProducto.toLowerCase();
   if (nombre.includes("eurostil")) return "linea-eurostil";
-  if (nombre.includes("eurostil")) return "linea-eurostil";
-  if (nombre.includes("Victa")) return "linea-Victa";
+  if (nombre.includes("victa")) return "linea-victa";
   if (nombre.includes("novalook")) return "linea-novalook";
   if (nombre.includes("nov")) return "linea-nov";
   if (nombre.includes("iyosei")) return "linea-iyosei";
@@ -3515,17 +3547,18 @@ function actualizarPreciosEnPantalla() {
 
   // Buscamos todas las tarjetas de productos en tu HTML
   let tarjetas = document.querySelectorAll(".producto-card");
+  const listaPlanaProductos = Object.values(productos).flat();
 
   tarjetas.forEach(tarjeta => {
     // Buscamos el nombre y el elemento de precio dentro de cada tarjeta
     let elementoNombre = tarjeta.querySelector("h3") || tarjeta.querySelector(".producto-nombre");
-    let elementoPrecio = tarjeta.querySelector("p") || tarjeta.querySelector(".precio");
+    let elementoPrecio = tarjeta.querySelector("p") || tarjeta.querySelector(".producto-precio") || tarjeta.querySelector(".precio");
 
     if (elementoNombre && elementoPrecio) {
       let nombreProd = elementoNombre.textContent.trim();
       
       // Buscamos si este producto existe en nuestra lista de JavaScript
-      let productoEncontrado = productos.find(p => p.nombre.toLowerCase() === nombreProd.toLowerCase());
+      let productoEncontrado = listaPlanaProductos.find(p => p.nombre.toLowerCase() === nombreProd.toLowerCase());
 
       if (productoEncontrado) {
         let linea = obtenerLinea(productoEncontrado.nombre);
