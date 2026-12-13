@@ -2718,30 +2718,42 @@ Victa: [
             actualizarCarrito();
         }
 
-       function actualizarCarrito() {
+    var carrito = window.carrito || [];
+window.carrito = carrito;
+
+function actualizarCarrito() {
     const cont = document.getElementById('items-carrito');
     const total = document.getElementById('total-precio');
     const cantidad = document.getElementById('cantidad-carrito');
     const totalDiv = document.getElementById('carrito-total');
 
+    if (!cont) return;
+
     cont.innerHTML = '';
     let suma = 0;
     let cantidadTotal = 0;
 
-    carrito.forEach(item => {
-        const div = document.createElement('div');
-        div.className = 'carrito-item';
-        div.innerHTML = `
-            <div class="carrito-item-info">
-                <div class="carrito-item-nombre">${item.nombre}</div>
-                <div class="carrito-item-precio">$${item.precio} x ${item.cantidad}</div>
-            </div>
-            <button class="eliminar-item" onclick="eliminarDelCarrito(${item.id})">Eliminar</button>
-        `;
-        cont.appendChild(div);
-        suma += item.precio * item.cantidad;
-        cantidadTotal += item.cantidad;
-    });
+    if (Array.isArray(carrito)) {
+        carrito.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'carrito-item';
+            div.innerHTML = `
+                <div class="carrito-item-info">
+                    <div class="carrito-item-nombre">${item.nombre}</div>
+                    <div class="carrito-item-precio">$${item.precio} x ${item.cantidad}</div>
+                </div>
+                <button class="eliminar-item" onclick="eliminarDelCarrito(${item.id})">Eliminar</button>
+            `;
+            cont.appendChild(div);
+            suma += item.precio * item.cantidad;
+            cantidadTotal += item.cantidad;
+        });
+    }
+
+    if (total) total.textContent = suma;
+    if (cantidad) cantidad.textContent = cantidadTotal;
+    if (totalDiv) totalDiv.style.display = suma > 0 ? 'block' : 'none';
+}
 
     // === APLICAR DESCUENTO ===
     const { descuento, mensaje } = aplicarDescuento(cantidadTotal);
